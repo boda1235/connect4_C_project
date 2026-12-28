@@ -17,6 +17,7 @@
 #define COLOR_WHITE  "\033[1;37m"
 #define COLOR_YELLOW "\033[1;33m"
 #define COLOR_GREEN  "\033[1;32m"
+#define BG_GRAY "\033[100m"
 
 /* Game Modes */
 #define MODE_PVP 1

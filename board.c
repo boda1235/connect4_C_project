@@ -21,18 +21,19 @@ void print_board(const GameState *state)
     printf("%sPlayer 1 (%c): %-35s Score: %d%s\n",COLOR_BLUE,state->p1.symbol,p1_info,state->p1.score,COLOR_RESET);
     printf("%sPlayer 2 (%c): %-35s Score: %d%s\n",COLOR_BLUE,state->p2.symbol,p2_info,state->p2.score,COLOR_RESET);
     printf("%sCurrent Turn: %s [%c]%s\n",COLOR_YELLOW,state->current_turn == 1 ? state->p1.full_name : state->p2.full_name,state->current_turn == 1 ? state->p1.symbol : state->p2.symbol,COLOR_RESET);
-    printf("  1   2   3   4   5   6   7  \n");
+    printf("          1   2   3   4   5   6   7  \n");
     for (int i=0;i<ROWS;i++) {
-        printf("%s+---+---+---+---+---+---+---+%s\n",COLOR_RED,COLOR_RESET);
+        printf("        %s+---+---+---+---+---+---+---+%s\n        ",COLOR_RED,COLOR_RESET);
         for (int j=0;j<COLS;j++)
         {
+
             printf("%s|%s",COLOR_RED,COLOR_RESET);
             printf("%s %c %s",COLOR_WHITE,state->board[i][j],COLOR_RESET);
         }
         printf("%s|%s",COLOR_RED,COLOR_RESET);
         printf("\n");
     }
-    printf("%s+---+---+---+---+---+---+---+%s\n",COLOR_RED,COLOR_RESET);
+    printf("        %s+---+---+---+---+---+---+---+%s\n        ",COLOR_RED,COLOR_RESET);
     printf("%s%s[1-7] Drop | [U] Undo | [R] Redo | [N] Restart | [S] Save | [Q] Quit%s\n",BG_GRAY,COLOR_GREEN,COLOR_RESET);
 } // Done
 

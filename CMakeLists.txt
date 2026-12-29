@@ -12,10 +12,10 @@ include_directories(
 
 add_executable(connect4_C_project
         types.h
-        boda/board.c              boda/board.h
-        boda/game.c               boda/game.h
-        kilany/utils.c            kilany/utils.h
-        kilany/main.c
-        abdelrahman/storage.c     abdelrahman/storage.h
-        abdelrahman/leaderboard.c abdelrahman/leaderboard.h
+        board.c              board.h
+        game.c               game.h
+        utils.c            utils.h
+        main.c
+        storage.c     storage.h
+        Leaderboard.c leaderboard.h
 )

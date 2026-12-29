@@ -16,7 +16,7 @@ int main(void) {
     int running = 1;
     while (running) {
         display_main_menu();
-        int choice = read_int_in_range("Please select an option [1-6]: ", 1, 6);
+        int choice = read_int_in_range("Please select an option [1-6]:", 1, 6);
 
         if (choice == 1 || choice == 2) {
             GameState state;

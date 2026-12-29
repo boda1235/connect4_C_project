@@ -18,7 +18,7 @@ int read_int_in_range(const char *prompt, int min_val, int max_val) {
     int value = 0 ;
     while (1) {
         if (prompt != NULL) {
-            printf("%s", prompt);
+            printf("%s%s%s",COLOR_YELLOW,prompt,COLOR_RESET);
             fflush(stdout);
         }
         if (scanf("%d", &value) == 1) {
@@ -90,13 +90,17 @@ void get_current_timestamp(char *buffer, int max_len) {
     }
 }
 void display_main_menu(void) {
-    printf("\n=== CONNECT 4 ===\n");
-    printf("1. New Game (PvP)\n");
-    printf("2. New Game (PvC)\n");
-    printf("3. Load Saved Game\n");
-    printf("4. Leaderboard\n");
-    printf("5. How to Play\n");
-    printf("6. Exit\n");
+
+    printf("\n%s                    ===========================================             %s\n",COLOR_YELLOW,COLOR_RESET);
+    printf("\n%s                            CONNECT 4 - Tournament  Edition             %s\n",COLOR_YELLOW,COLOR_RESET);
+    printf("\n%s                    ===========================================            %s\n",COLOR_YELLOW,COLOR_RESET);
+    printf("%s                                    --Main Menu--           %s\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[1]%s New Game (PvP)\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[2]%s New Game (PvC)\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[3]%s Load Saved Game\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[4]%s Leaderboard\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[5]%s How to Play\n",COLOR_BLUE,COLOR_RESET);
+    printf("%s[6]%s Exit\n",COLOR_BLUE,COLOR_RESET);
 }
 
 void display_how_to_play(void) {

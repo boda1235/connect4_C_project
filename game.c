@@ -189,8 +189,13 @@ int undo_move(GameState *state) {
             state->undo_stack.top--;
             state->move_count--;
         }
-        state->p1.score = calculate_player_score(state->board,state->p1.symbol);
-        state->p2.score = calculate_player_score(state->board,state->p2.symbol);
+        state->p1.score = calculate_player_score(state->board, state->p1.symbol);
+        state->p2.score = calculate_player_score(state->board, state->p2.symbol);
+        if (state->undo_stack.top >= 0) {
+            state->current_turn = (state->undo_stack.moves[state->undo_stack.top].player == 1) ? 2 : 1;
+        } else {
+            state->current_turn = 1;
+        }
     }
     return 1;
 }// Done
@@ -226,7 +231,8 @@ int redo_move(GameState *state) {
         }
         state->p1.score = calculate_player_score(state->board,state->p1.symbol);
         state->p2.score = calculate_player_score(state->board,state->p2.symbol);
-        state->current_turn=1;
+        state->current_turn = (state->undo_stack.top >= 0 &&
+                               state->undo_stack.moves[state->undo_stack.top].player == 1) ? 2 : 1;
     }
     return 1;
 }// Done

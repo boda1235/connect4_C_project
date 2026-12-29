@@ -7,6 +7,14 @@
 #include "types.h"
 
 int is_game_id_used(int game_id) {
+    char filename[32];
+    snprintf(filename, sizeof(filename), "game_%d.txt", game_id);
+    FILE *saved = fopen(filename, "r");
+    if (saved != NULL) {
+        fclose(saved);
+        return 1;
+    }
+
     FILE *f1 = fopen("match_history.txt", "r");
     if (f1 == NULL) {
         return 0;
@@ -112,14 +120,14 @@ int load_game_state(int game_id, GameState *state) {
         }
     }
     state->move_count = 0;
-
+    int has_id = 0, has_turn = 0, has_mode = 0, board_rows = 0;
     while (fgets(line, sizeof(line), f2) != NULL) {
-        sscanf(line, "GAME_ID: %d", &state->game_id);
-        sscanf(line, "TURN: %d", &state->current_turn);
+        if (sscanf(line, "GAME_ID: %d", &state->game_id) == 1) { has_id = 1; }
+        if (sscanf(line, "TURN: %d", &state->current_turn) == 1) { has_turn = 1; }
         sscanf(line, "TIMESTAMP: %31[^\r\n]", state->start_time);
         if (sscanf(line, "MODE: %7s", mode_str) == 1) {
-            if (strcmp(mode_str, "PvP") == 0) { state->mode = MODE_PVP; }
-            else { state->mode = MODE_PVC; }
+            if (strcmp(mode_str, "PvP") == 0) { state->mode = MODE_PVP; has_mode = 1; }
+            else if (strcmp(mode_str, "PvC") == 0) { state->mode = MODE_PVC; has_mode = 1; }
         }
         sscanf(line, "PLAYER1_NAME: %99[^\r\n]", state->p1.full_name);
         sscanf(line, "PLAYER1_SCORE: %d", &state->p1.score);
@@ -139,9 +147,17 @@ int load_game_state(int game_id, GameState *state) {
                         c++;
                     }
                 }
+                if (c == COLS) { board_rows++; }
             }
         }
     }
+    fclose(f2);
+    if (!has_id || state->game_id != game_id || !has_mode ||
+        !has_turn || (state->current_turn != 1 && state->current_turn != 2) ||
+        board_rows != ROWS) {
+        printf("Error: Save file %s is empty or corrupted.\n", filename2);
+        return 0;
+        }
 
     state->p1.symbol = 'X';
     state->p2.symbol = 'O';
@@ -149,7 +165,7 @@ int load_game_state(int game_id, GameState *state) {
     state->redo_stack.top = -1;
     state->is_resumed = 1;
 
-    fclose(f2);
+
     return 1;
 }
 int delete_saved_game(int game_id) {

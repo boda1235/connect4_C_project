@@ -7,6 +7,9 @@
 #include "board.h"
 #include "game.h"
 #include "storage.h"
+#include <stdlib.h>
+#include <errno.h>
+#include <limits.h>
 
 void clear_input_buffer(void) {
     int ch;
@@ -15,23 +18,38 @@ void clear_input_buffer(void) {
 }
 
 int read_int_in_range(const char *prompt, int min_val, int max_val) {
-    int value = 0 ;
+    char buf[64];
     while (1) {
         if (prompt != NULL) {
-            printf("%s%s%s",COLOR_YELLOW,prompt,COLOR_RESET);
+            printf("%s%s%s", COLOR_YELLOW, prompt, COLOR_RESET);
             fflush(stdout);
         }
-        if (scanf("%d", &value) == 1) {
-            clear_input_buffer();
-            if (value >= min_val && value <= max_val) {
-                return value;
-            } else {
-                printf("Value out of range. Please enter a value between %d and %d.\n", min_val, max_val);
-            }
-        } else {
-            clear_input_buffer();
-            printf("Invalid input. Please enter a valid integer.\n");
+        if (fgets(buf, sizeof(buf), stdin) == NULL) {
+            return min_val;
         }
+        if (strchr(buf, '\n') == NULL) {
+            clear_input_buffer();
+            printf("Input too long. Please enter a valid integer.\n");
+            continue;
+        }
+
+        char *end = NULL;
+        errno = 0;
+        long value = strtol(buf, &end, 10);
+
+        while (*end == ' ' || *end == '\t' || *end == '\r' || *end == '\n') {
+            end++;
+        }
+
+        if (end == buf || *end != '\0' || errno == ERANGE ||
+            value < INT_MIN || value > INT_MAX) {
+            printf("Invalid input. Please enter a valid integer.\n");
+            continue;
+            }
+        if (value >= min_val && value <= max_val) {
+            return (int)value;
+        }
+        printf("Value out of range. Please enter a value between %d and %d.\n", min_val, max_val);
     }
 }
 
@@ -59,10 +77,23 @@ if (dest == NULL || max_len <= 1) {
             }
         }
 
-        if (len > 0) {
-            break;
-        } else {
+        int has_non_space = 0;
+        int has_pipe = 0;
+        for (size_t i = 0; i < len; i++) {
+            if (!isspace((unsigned char)dest[i])) {
+                has_non_space = 1;
+            }
+            if (dest[i] == '|') {
+                has_pipe = 1;
+            }
+        }
+
+        if (!has_non_space) {
             printf("Input cannot be empty. Please try again.\n");
+        } else if (has_pipe) {
+            printf("Name cannot contain the '|' character. Please try again.\n");
+        } else {
+            break;
         }
     }
 }
@@ -112,25 +143,36 @@ void display_how_to_play(void) {
 }
 
 char read_game_command(void) {
+    char buf[32];
     while (1) {
         printf("Enter command [1-7, U, R, N, S, Q]: ");
         fflush(stdout);
 
-        int ch = getchar();
-        if (ch == EOF) {
+        if (fgets(buf, sizeof(buf), stdin) == NULL) {
             return 'Q';
         }
-        if (ch != '\n') {
-            int extra;
-            while ((extra = getchar()) != '\n' && extra != EOF) {
-            }
+        size_t len = strlen(buf);
+        if (len > 0 && buf[len - 1] == '\n') {
+            buf[--len] = '\0';
+        } else {
+            clear_input_buffer();
+            printf("Invalid command. Enter a single character: 1-7, U, R, N, S, or Q.\n");
+            continue;
+        }
+        if (len > 0 && buf[len - 1] == '\r') {
+            buf[--len] = '\0';
         }
 
-        char cmd = (char)toupper(ch);
+        if (len != 1) {
+            printf("Invalid command. Enter a single character: 1-7, U, R, N, S, or Q.\n");
+            continue;
+        }
+
+        char cmd = (char)toupper((unsigned char)buf[0]);
         if ((cmd >= '1' && cmd <= '7') ||
             cmd == 'U' || cmd == 'R' || cmd == 'N' || cmd == 'S' || cmd == 'Q') {
             return cmd;
-        }
+            }
         printf("Invalid command. Please enter 1-7, U, R, N, S, or Q.\n");
     }
 }

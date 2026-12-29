@@ -58,18 +58,18 @@ void sort_players_leaderboard(PlayerProfile players[], int count) {
     for (int i = 0; i < count - 1; i++) {
         swapped = 0;
         for (int j = 0; j < count - i - 1; j++) {
-            if (players[j].wins < players[j + 1].wins) {
-                PlayerProfile temp = players[j];
-                players[j] = players[j + 1];
-                players[j + 1] = temp;
-                swapped = 1;
-            } else if (players[j].wins == players[j + 1].wins &&
-                       players[j].highest_score < players[j + 1].highest_score) {
-                PlayerProfile temp = players[j];
-                players[j] = players[j + 1];
-                players[j + 1] = temp;
-                swapped = 1;
-            }
+           if (players[j].highest_score < players[j + 1].highest_score) {
+    PlayerProfile temp = players[j];
+    players[j] = players[j + 1];
+    players[j + 1] = temp;
+    swapped = 1;
+} else if (players[j].highest_score == players[j + 1].highest_score &&
+           players[j].wins < players[j + 1].wins) {
+    PlayerProfile temp = players[j];
+    players[j] = players[j + 1];
+    players[j + 1] = temp;
+    swapped = 1;
+}
         }
         if (!swapped) {
             break;

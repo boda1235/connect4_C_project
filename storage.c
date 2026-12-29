@@ -1,10 +1,10 @@
 #include "storage.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "types.h"
+#include "utils.h"
 
 int is_game_id_used(int game_id) {
     char filename[32];
@@ -30,7 +30,7 @@ int is_game_id_used(int game_id) {
     fclose(f1);
     return 0;
 }
-int generate_unique_game_id(void) {
+int generate_unique_game_id() {
     int game_id;
     do {
         game_id = 1000 + rand() % 9000;
@@ -47,8 +47,15 @@ int save_game_state(const GameState *state) {
         snprintf(filename, sizeof(filename), "game_%d.txt", state->game_id);
         FILE *f1 = fopen(filename, "w");
         if (f1 == NULL) { return 0; }
+
+        char current_time[32];
+        get_current_timestamp(current_time, (int)sizeof(current_time));
+        if (current_time[0] == '\0') {
+            snprintf(current_time, sizeof(current_time), "%s", state->start_time);
+        }
+
         fprintf(f1, "GAME_ID: %d\n", state->game_id);
-        fprintf(f1, "TIMESTAMP: %s\n", state->start_time);
+        fprintf(f1, "TIMESTAMP: %s\n", current_time);
         if (state->mode == MODE_PVP) {
             fprintf(f1, "MODE: PvP\n");
         } else { fprintf(f1, "MODE: PvC\n"); }
@@ -75,7 +82,8 @@ int save_game_state(const GameState *state) {
         return 1;
     }
 }
-int has_saved_games(void) {
+
+int has_saved_games() {
     char filename[32];
     for (int i = 1000; i <= 9999; i++) {
         snprintf(filename, sizeof(filename), "game_%d.txt", i);

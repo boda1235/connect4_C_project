@@ -82,13 +82,17 @@ void print_top_players_leaderboard(void) {
 
     int count = load_all_players(players, MAX_PLAYERS);
     if (count == 0) {
-        printf("no players were found\n");
+        printf("%sno players were found%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
     sort_players_leaderboard(players, count);
-    printf("Rank | Player Name | Highest Score | W - L - D | Matches Played\n");
+    printf("Rank " COLOR_GREEN "|" COLOR_RESET " Player Name " COLOR_GREEN "|" COLOR_RESET
+           " Highest Score " COLOR_GREEN "|" COLOR_RESET " W - L - D " COLOR_GREEN "|" COLOR_RESET
+           " Matches Played\n");
     for (int i = 0; i < count; i++) {
-        printf("%d | %s | %d | %d - %d - %d | %d\n",
+        printf("%d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+               " %d " COLOR_GREEN "|" COLOR_RESET " %d - %d - %d " COLOR_GREEN "|" COLOR_RESET
+               " %d\n",
                i + 1,
                players[i].full_name,
                players[i].highest_score,
@@ -113,21 +117,24 @@ int case_sensitive(const char *a, const char *b) {
 
 void print_player_search(const char *target_name) {
     if (target_name == NULL || target_name[0] == '\0') {
-        printf("invalid player name\n");
+        printf("%sinvalid player name%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
 
     PlayerProfile players[MAX_PLAYERS];
     int count = load_all_players(players, MAX_PLAYERS);
     if (count == 0) {
-        printf("no players were found\n");
+        printf("%sno players were found%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
 
     int found = 0;
     for (int i = 0; i < count; i++) {
         if (case_sensitive(players[i].full_name, target_name) == 1) {
-            printf("Name: %s | Age: %d | Highest Score: %d | W - L - D: %d - %d - %d | Matches Played: %d\n",
+            printf("Name: %s " COLOR_GREEN "|" COLOR_RESET " Age: %d " COLOR_GREEN "|" COLOR_RESET
+                   " Highest Score: %d " COLOR_GREEN "|" COLOR_RESET
+                   " W - L - D: %d - %d - %d " COLOR_GREEN "|" COLOR_RESET
+                   " Matches Played: %d\n",
                    players[i].full_name,
                    players[i].age,
                    players[i].highest_score,
@@ -141,7 +148,7 @@ void print_player_search(const char *target_name) {
     }
 
     if (found == 0) {
-        printf("player not found\n");
+        printf("%splayer not found%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
 
@@ -153,9 +160,15 @@ void print_player_search(const char *target_name) {
         if (case_sensitive(matches[i].p1_name, target_name) == 1 ||
             case_sensitive(matches[i].p2_name, target_name) == 1) {
             if (matches_found == 0) {
-                printf("Game ID | Timestamp | Mode | Player 1 | Score | Player 2 | Score | Outcome\n");
+                printf("Game ID " COLOR_GREEN "|" COLOR_RESET " Timestamp " COLOR_GREEN "|" COLOR_RESET
+                       " Mode " COLOR_GREEN "|" COLOR_RESET " Player 1 " COLOR_GREEN "|" COLOR_RESET
+                       " Score " COLOR_GREEN "|" COLOR_RESET " Player 2 " COLOR_GREEN "|" COLOR_RESET
+                       " Score " COLOR_GREEN "|" COLOR_RESET " Outcome\n");
             }
-            printf("%d | %s | %s | %s | %d | %s | %d | %s\n",
+            printf("%d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %s " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s\n",
                    matches[i].game_id,
                    matches[i].timestamp,
                    matches[i].mode,
@@ -169,7 +182,7 @@ void print_player_search(const char *target_name) {
     }
 
     if (matches_found == 0) {
-        printf("no matches found\n");
+        printf("%sno matches were found%s\n", COLOR_YELLOW, COLOR_RESET);
     }
 }
 
@@ -177,7 +190,7 @@ void print_highest_score_record(void) {
     MatchRecord matches[MAX_MATCHES];
     int count = load_all_matches(matches, MAX_MATCHES);
     if (count == 0) {
-        printf("no matches were found\n");
+        printf("%sno matches were found%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
 
@@ -191,11 +204,15 @@ void print_highest_score_record(void) {
         }
     }
 
-    printf("Highest Single-Match Score: %d\n", max_score);
-    printf("Player | Score | Game ID | Opponent | Timestamp\n");
+    printf("%sHighest Single-Match Score: %s%d%s\n", COLOR_YELLOW, COLOR_BLUE, max_score, COLOR_RESET);
+    printf("Player " COLOR_GREEN "|" COLOR_RESET " Score " COLOR_GREEN "|" COLOR_RESET
+           " Game ID " COLOR_GREEN "|" COLOR_RESET " Opponent " COLOR_GREEN "|" COLOR_RESET
+           " Timestamp\n");
     for (int i = 0; i < count; i++) {
         if (matches[i].p1_score == max_score) {
-            printf("%s | %d | %d | %s | %s\n",
+            printf("%s " COLOR_GREEN "|" COLOR_RESET " %d " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %s\n",
                    matches[i].p1_name,
                    matches[i].p1_score,
                    matches[i].game_id,
@@ -203,7 +220,9 @@ void print_highest_score_record(void) {
                    matches[i].timestamp);
         }
         if (matches[i].p2_score == max_score) {
-            printf("%s | %d | %d | %s | %s\n",
+            printf("%s " COLOR_GREEN "|" COLOR_RESET " %d " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %s\n",
                    matches[i].p2_name,
                    matches[i].p2_score,
                    matches[i].game_id,
@@ -238,16 +257,22 @@ void print_recent_matches(const char *date_filter) {
     MatchRecord matches[MAX_MATCHES];
     int count = load_all_matches(matches, MAX_MATCHES);
     if (count == 0) {
-        printf("no matches were found\n");
+        printf("%sno matches were found%s\n", COLOR_YELLOW, COLOR_RESET);
         return;
     }
     sort_matches_by_date(matches, count);
 
     int found = 0;
     if (date_filter == NULL || date_filter[0] == '\0') {
-        printf("Game ID | Timestamp | Mode | Player 1 | Score | Player 2 | Score | Outcome\n");
+        printf("Game ID " COLOR_GREEN "|" COLOR_RESET " Timestamp " COLOR_GREEN "|" COLOR_RESET
+               " Mode " COLOR_GREEN "|" COLOR_RESET " Player 1 " COLOR_GREEN "|" COLOR_RESET
+               " Score " COLOR_GREEN "|" COLOR_RESET " Player 2 " COLOR_GREEN "|" COLOR_RESET
+               " Score " COLOR_GREEN "|" COLOR_RESET " Outcome\n");
         for (int i = 0; i < count && i < 5; i++) {
-            printf("%d | %s | %s | %s | %d | %s | %d | %s\n",
+            printf("%d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %s " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                   " %d " COLOR_GREEN "|" COLOR_RESET " %s\n",
                    matches[i].game_id,
                    matches[i].timestamp,
                    matches[i].mode,
@@ -263,7 +288,7 @@ void print_recent_matches(const char *date_filter) {
         char extra;
         if (sscanf(date_filter, "%d/%d/%d%c", &day, &month, &year, &extra) != 3 ||
             day < 1 || day > 31 || month < 1 || month > 12 || year < 1000 || year > 9999) {
-            printf("invalid date format (use DD/MM/YYYY)\n");
+            printf("%sinvalid date format (use DD/MM/YYYY)%s\n", COLOR_YELLOW, COLOR_RESET);
             return;
         }
         char target_date[16];
@@ -272,9 +297,15 @@ void print_recent_matches(const char *date_filter) {
         for (int i = 0; i < count; i++) {
             if (strncmp(matches[i].timestamp, target_date, 10) == 0) {
                 if (found == 0) {
-                    printf("Game ID | Timestamp | Mode | Player 1 | Score | Player 2 | Score | Outcome\n");
+                    printf("Game ID " COLOR_GREEN "|" COLOR_RESET " Timestamp " COLOR_GREEN "|" COLOR_RESET
+                           " Mode " COLOR_GREEN "|" COLOR_RESET " Player 1 " COLOR_GREEN "|" COLOR_RESET
+                           " Score " COLOR_GREEN "|" COLOR_RESET " Player 2 " COLOR_GREEN "|" COLOR_RESET
+                           " Score " COLOR_GREEN "|" COLOR_RESET " Outcome\n");
                 }
-                printf("%d | %s | %s | %s | %d | %s | %d | %s\n",
+                printf("%d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                       " %s " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                       " %d " COLOR_GREEN "|" COLOR_RESET " %s " COLOR_GREEN "|" COLOR_RESET
+                       " %d " COLOR_GREEN "|" COLOR_RESET " %s\n",
                        matches[i].game_id,
                        matches[i].timestamp,
                        matches[i].mode,
@@ -289,7 +320,7 @@ void print_recent_matches(const char *date_filter) {
     }
 
     if (found == 0) {
-        printf("no matches were found\n");
+        printf("%sno matches were found%s\n", COLOR_YELLOW, COLOR_RESET);
     }
 }
 
@@ -297,16 +328,17 @@ void run_leaderboard_menu(void) {
     int choice;
 
     do {
-        printf("\n%s=== Leaderboard & Match History ===%s\n",COLOR_YELLOW,COLOR_RESET);
-        printf("%s[1]%s. Top Players Leaderboard\n",COLOR_BLUE,COLOR_RESET);
-        printf("%s[2]%s. Search Player Profile & History\n",COLOR_BLUE,COLOR_RESET);
-        printf("%s[3]%s. Highest Single-Match Score Record\n",COLOR_BLUE,COLOR_RESET);
-        printf("%s[4]%s. Recent Matches (Last 5 or Filter by Date)\n",COLOR_BLUE,COLOR_RESET);
-        printf("%s[5]%s. Back to Main Menu\n",COLOR_BLUE,COLOR_RESET);
+        printf("\n%s=== Leaderboard & Match History ===%s\n", COLOR_YELLOW, COLOR_RESET);
+        printf("%s[1]%s. Top Players Leaderboard\n", COLOR_BLUE, COLOR_RESET);
+        printf("%s[2]%s. Search Player Profile & History\n", COLOR_BLUE, COLOR_RESET);
+        printf("%s[3]%s. Highest Single-Match Score Record\n", COLOR_BLUE, COLOR_RESET);
+        printf("%s[4]%s. Recent Matches (Last 5 or Filter by Date)\n", COLOR_BLUE, COLOR_RESET);
+        printf("%s[5]%s. Back to Main Menu\n", COLOR_BLUE, COLOR_RESET);
 
         char prompt[128];
         snprintf(prompt, sizeof(prompt), "%sEnter your choice (1-5): %s", COLOR_YELLOW, COLOR_RESET);
         choice = read_int_in_range(prompt, 1, 5);
+
         switch (choice) {
             case 1:
                 print_top_players_leaderboard();
@@ -314,7 +346,7 @@ void run_leaderboard_menu(void) {
 
             case 2: {
                 char target_name[100];
-                printf("Enter player name: ");
+                printf("%sEnter player name: %s", COLOR_YELLOW, COLOR_RESET);
                 if (fgets(target_name, sizeof(target_name), stdin) != NULL) {
                     target_name[strcspn(target_name, "\r\n")] = '\0';
                     print_player_search(target_name);
@@ -328,7 +360,7 @@ void run_leaderboard_menu(void) {
 
             case 4: {
                 char date_filter[32];
-                printf("Enter date (DD/MM/YYYY) or press Enter for last 5: ");
+                printf("%sEnter date (DD/MM/YYYY) or press Enter for last 5: %s", COLOR_YELLOW, COLOR_RESET);
                 if (fgets(date_filter, sizeof(date_filter), stdin) != NULL) {
                     date_filter[strcspn(date_filter, "\r\n")] = '\0';
                     print_recent_matches(date_filter);
@@ -337,7 +369,7 @@ void run_leaderboard_menu(void) {
             }
 
             case 5:
-                printf("Returning to Main Menu...\n");
+                printf("%sReturning to Main Menu...%s\n", COLOR_YELLOW, COLOR_RESET);
                 break;
         }
     } while (choice != 5);

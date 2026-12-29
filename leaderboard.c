@@ -297,15 +297,16 @@ void run_leaderboard_menu(void) {
     int choice;
 
     do {
-        printf("\n=== Leaderboard & Match History ===\n");
-        printf("1. Top Players Leaderboard\n");
-        printf("2. Search Player Profile & History\n");
-        printf("3. Highest Single-Match Score Record\n");
-        printf("4. Recent Matches (Last 5 or Filter by Date)\n");
-        printf("5. Back to Main Menu\n");
+        printf("\n%s=== Leaderboard & Match History ===%s\n",COLOR_YELLOW,COLOR_RESET);
+        printf("%s[1]%s. Top Players Leaderboard\n",COLOR_BLUE,COLOR_RESET);
+        printf("%s[2]%s. Search Player Profile & History\n",COLOR_BLUE,COLOR_RESET);
+        printf("%s[3]%s. Highest Single-Match Score Record\n",COLOR_BLUE,COLOR_RESET);
+        printf("%s[4]%s. Recent Matches (Last 5 or Filter by Date)\n",COLOR_BLUE,COLOR_RESET);
+        printf("%s[5]%s. Back to Main Menu\n",COLOR_BLUE,COLOR_RESET);
 
-        choice = read_int_in_range("Enter your choice (1-5): ", 1, 5);
-
+        char prompt[128];
+        snprintf(prompt, sizeof(prompt), "%sEnter your choice (1-5): %s", COLOR_YELLOW, COLOR_RESET);
+        choice = read_int_in_range(prompt, 1, 5);
         switch (choice) {
             case 1:
                 print_top_players_leaderboard();

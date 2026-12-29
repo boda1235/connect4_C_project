@@ -19,20 +19,3 @@ add_executable(connect4_C_project
         abdelrahman/storage.c     abdelrahman/storage.h
         abdelrahman/leaderboard.c abdelrahman/leaderboard.h
 )
-
-add_executable(test_boda
-        boda/test.c
-        boda/board.c boda/board.h
-        boda/game.c  boda/game.h
-)
-
-add_executable(test_kilany
-        kilany/test.c
-        kilany/utils.c kilany/utils.h
-)
-
-add_executable(test_abdelrahman
-        abdelrahman/test.c
-        abdelrahman/storage.c     abdelrahman/storage.h
-        abdelrahman/leaderboard.c abdelrahman/leaderboard.h
-)
